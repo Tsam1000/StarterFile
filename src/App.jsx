@@ -4,9 +4,24 @@ function App() {
 
   return (
     <>
-      <div>
-        <h1 className='text-white text-9xl text-center bg-black'>Vite + React</h1>
-      </div>
+      <BrowserRouter>
+        <ToastContainer
+          position="top-right"
+          autoClose={3000}
+          hideProgressBar={false}
+          newestOnTop={false}
+          pauseOnFocusLoss
+          draggable
+          pauseOnHover
+        />
+        <Routes>
+          <Route element={<GeneralLayout />}>
+            <Route path="/" element={<HomePage />} />
+            {/* <Route path="/swap" element={<Swap />} /> */}
+            {/* <Route path="/sell" element={<Sell />} /> */}
+          </Route>          
+        </Routes>
+      </BrowserRouter>
     </>
   )
 }
